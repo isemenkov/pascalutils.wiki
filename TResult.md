@@ -13,7 +13,7 @@
 
 ### About
 
-TResult contains value or error type like in GO or [Rust](https://doc.rust-lang.org/std/result/) languages.
+TResult contains value or error type like in GO or [Rust](https://doc.rust-lang.org/std/result/) languages. It is exists specialized [TVoidResult](https://github.com/isemenkov/pascalutils/wiki/TVoidResult) type which no have value.
 
 ```pascal
 uses
