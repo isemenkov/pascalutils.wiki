@@ -30,10 +30,48 @@ Use the following constructor to create a new TOptional of type None.
 constructor Create;
 ```
 
+###### Example
+
+```pascal
+uses
+  utils.optional;
+  
+type
+  TIntOptional = {$IFDEF FPC}type specialize{$ENDIF} TOptional<Integer>;
+
+var
+  intOpt : TIntOptional;
+  
+begin
+  intOpt := TIntOptional.Create;
+
+  FreeAndNil(intOpt);
+end;
+```
+
 Use the following constructor to create a new TOptional with a value.
 
 ```pascal
  constructor Create (AValue : T);
+```
+
+###### Example
+
+```pascal
+uses
+  utils.optional;
+  
+type
+  TIntOptional = {$IFDEF FPC}type specialize{$ENDIF} TOptional<Integer>;
+
+var
+  intOpt : TIntOptional;
+  
+begin
+  intOpt := TIntOptional.Create(12);
+
+  FreeAndNil(intOpt);
+end;
 ```
 
 
@@ -44,6 +82,27 @@ Use the following constructor to create a new TOptional with a value.
 
 ```pascal
 function IsSome : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  utils.optional;
+  
+type
+  TIntOptional = {$IFDEF FPC}type specialize{$ENDIF} TOptional<Integer>;
+
+var
+  intOpt : TIntOptional;
+  
+begin
+  intOpt := TIntOptional.Create;
+  if intOpt.IsSome then
+    ;
+
+  FreeAndNil(intOpt);
+end;
 ```
 
 
@@ -66,5 +125,25 @@ uses
 
 type
   TNoneValueException = class(Exception)
+```
+
+###### Example
+
+```pascal
+uses
+  utils.optional;
+  
+type
+  TIntOptional = {$IFDEF FPC}type specialize{$ENDIF} TOptional<Integer>;
+
+var
+  intOpt : TIntOptional;
+  
+begin
+  intOpt := TIntOptional.Create;
+  writeln(intOpt.Unwrap);
+
+  FreeAndNil(intOpt);
+end;
 ```
 
