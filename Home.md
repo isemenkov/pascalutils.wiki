@@ -13,6 +13,8 @@ PascalUtils is an object library for delphi and FreePascal of data structures th
     * [TVoidResult](https://github.com/isemenkov/pascalutils/wiki/TVoidResult)
     * [TDataSize](https://github.com/isemenkov/pascalutils/wiki/TDataSize)
     * [TTimeInterval](https://github.com/isemenkov/pascalutils/wiki/TTimeInterval)
+    * [TPair](https://github.com/isemenkov/pascalutils/wiki/TPair)
+    * [TTuple](https://github.com/isemenkov/pascalutils/wiki/TTuple)
 
 ### Requirements
 
