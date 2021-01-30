@@ -24,7 +24,7 @@ type
 
 ### TOptionalValue
 
-If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptionalValue](https://github.com/isemenkov/pascalutils/blob/master/source/utils.optional.pas) wrapper, otherwise T. 
+If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptional](https://github.com/isemenkov/pascalutils/wiki/TOptional) wrapper, otherwise T. 
 
 ```pascal
 uses
