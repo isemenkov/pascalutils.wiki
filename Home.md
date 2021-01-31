@@ -29,6 +29,8 @@ PascalUtils is an object library for delphi and FreePascal of data structures th
   * [Iterators](#iterators)
     * [TForwardIterator](https://github.com/isemenkov/pascalutils/wiki/TForwardIterator)
     * [TBidirectionalIterator](https://github.com/isemenkov/pascalutils/wiki/TBidirectionalIterator)
+    * [TEnumerator](https://github.com/isemenkov/pascalutils/wiki/TEnumerator)
+    * [TFilterEnumerator](https://github.com/isemenkov/pascalutils/wiki/TFilterEnumerator)
 
 ### Requirements
 
