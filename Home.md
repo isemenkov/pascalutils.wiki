@@ -23,6 +23,7 @@ PascalUtils is an object library for delphi and FreePascal of data structures th
       * [TDefaultGreaterFunctor](https://github.com/isemenkov/pascalutils/wiki/TBinaryFunctor#tdefaultgreaterfunctor)
       * [TDefaultEqualFunctor](https://github.com/isemenkov/pascalutils/wiki/TBinaryFunctor#tdefaultequalfunctor)
       * [TDefaultPairKeyCompareFunctor](https://github.com/isemenkov/pascalutils/wiki/TBinaryFunctor#tdefaultpairkeycomparefunctor)
+    * [API.CString](https://github.com/isemenkov/pascalutils/wiki/API.CString)
   * [Errors processing](#errors-processing)
     * [TArrayErrorsStack](https://github.com/isemenkov/pascalutils/wiki/TArrayErrorsStack)
     * [TListErrorsStack](https://github.com/isemenkov/pascalutils/wiki/TListErrorsStack)
