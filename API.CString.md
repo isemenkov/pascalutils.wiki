@@ -3,8 +3,8 @@
 - [About](#about)
 - [Create](#create)
 - [ToString](#tostring)
-- [ToPAnsiChar](#topansistring)
-- [ToUniquePAnsiChar](#touniquepansistring)
+- [ToPAnsiChar](#topansichar)
+- [ToUniquePAnsiChar](#touniquepansichar)
 - [Length](#length)
 
 ### About
