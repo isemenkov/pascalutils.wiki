@@ -1,7 +1,6 @@
 ### Table of contents
 
   * [About](#about)
-  * [TOptionalValue](#toptionalvalue)
   * [Create](#create)
   * [Value](#value)
   * [Default addition functors](#default-addition-functors)
@@ -54,20 +53,6 @@ type
 ```
 
 `Iterator` is a [forward iterator](https://github.com/isemenkov/pascalutils/wiki/TForwardIterator) implemented object.
-
-
-
-### TOptionalValue
-
-If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptionalValue](https://github.com/isemenkov/pascalutils/blob/master/source/utils.optional.pas) wrapper, otherwise V. 
-
-```pascal
-uses
-  utils.optional;
-
-type
-  TOptionalValue = {$IFDEF FPC}specialize{$ENDIF} TOptional<V>;
-```
 
 
 
