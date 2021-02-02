@@ -7,6 +7,11 @@
   * [Pop](#pop)
   * [Count](#count)
   * [Iterate](#iterate)
+      * [FirstEntry](#firstentry)
+      * [TIterator](#titerator)
+          * [HasValue](#hasvalue)
+          * [Next](#next)
+          * [Value](#value)
 
 ### About
 
@@ -24,7 +29,7 @@ type
 
 ### TOptionalValue
 
-If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptional](https://github.com/isemenkov/pascalutils/wiki/TOptional) wrapper, otherwise T. 
+If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptionalValue](https://github.com/isemenkov/pascalutils/blob/master/source/utils.optional.pas) wrapper, otherwise T. 
 
 ```pascal
 uses
@@ -171,7 +176,20 @@ end;
 
 ### Iterate
 
-It is possible to iterate for TArrayErrorsStack values using `in` operator. Each value would present as T.
+It is possible to iterate for TArrayErrorsStack values using `in` operator. Each value would present as [TArrayErrorsStack.TIterator](#titerator) object.
+
+```pascal
+uses
+  utils.errorsstack;
+  
+type
+  generic TArrayErrorsStack<T> = class
+  type
+    TIterator = class({$IFDEF FPC}specialize{$ENDIF} TForwardIterator<T, TIterator>)
+  end;
+```
+
+[TForwardIterator](https://github.com/isemenkov/pascalutils/blob/master/source/utils.enumerate.pas) is a abstract class which provide interface for iterable object that can moves to forward side.
 
 ###### Example
 
@@ -194,4 +212,141 @@ begin
   FreeAndNil(errors);
 end;
 ```
+
+#### FirstEntry
+
+Retrive the iterator for first entry in an array errors stack.
+
+```pascal
+function FirstEntry : TIterator;
+```
+
+###### Example
+
+```pascal
+uses
+  utils.errorsstack;
+  
+type
+  TErrors = {$IFDEF FPC}specialize{$ENDIF} TArrayErrorsStack<Integer>;
+
+var
+  errors : TErrors;
+  iterator : TErrors.TIterator;
+  
+begin
+  errors := TErrors.Create;
+  iterator := errors.FirstEntry;
+
+  FreeAndNil(errors);
+end;
+```
+
+
+
+### TIterator
+
+#### HasValue
+
+Return true if iterator has correct value.
+
+```pascal
+function HasValue : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  utils.errorsstack;
+  
+type
+  TErrors = {$IFDEF FPC}specialize{$ENDIF} TArrayErrorsStack<Integer>;
+
+var
+  errors : TErrors;
+  iterator : TErrors.TIterator;
+  
+begin
+  errors := TErrors.Create;
+  iterator := errors.FirstEntry;
+  while iterator.HasValue do
+  begin
+  
+    iterator := iterator.Next;
+  end;
+
+  FreeAndNil(errors);
+end;
+```
+
+#### Next
+
+Retrieve the iterator for next entry in an array errors stack.
+
+```pascal
+function Next : TIterator;
+```
+
+###### Example
+
+```pascal
+uses
+  utils.errorsstack;
+  
+type
+  TErrors = {$IFDEF FPC}specialize{$ENDIF} TArrayErrorsStack<Integer>;
+
+var
+  errors : TErrors;
+  iterator : TErrors.TIterator;
+  
+begin
+  errors := TErrors.Create;
+  iterator := errors.FirstEntry;
+  while iterator.HasValue do
+  begin
+  
+    iterator := iterator.Next;
+  end;
+
+  FreeAndNil(errors);
+end;
+```
+
+#### Value
+
+To get value use Value property.
+
+```pascal
+property Value : {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalValue{$ENDIF};
+```
+
+If iterator not have correct value returns empty [TOptionalValue](#toptionalvalue) or raise EErrorNotExists.
+
+###### Example
+
+````pascal
+uses
+  utils.errorsstack;
+  
+type
+  TErrors = {$IFDEF FPC}specialize{$ENDIF} TArrayErrorsStack<Integer>;
+
+var
+  errors : TErrors;
+  iterator : TErrors.TIterator;
+  
+begin
+  errors := TErrors.Create;
+  iterator := errors.FirstEntry;
+  while iterator.HasValue do
+  begin
+  	writeln(iterator.Value);
+    iterator := iterator.Next;
+  end;
+
+  FreeAndNil(errors);
+end;
+````
 
