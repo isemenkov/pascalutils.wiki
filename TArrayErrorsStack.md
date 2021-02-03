@@ -1,17 +1,17 @@
 ### Table of contents
 
   * [About](#about)
-  * [TOptionalValue](#toptionalvalue)
+  * [TOptionalError](#toptionalerror)
   * [Create](#create)
   * [Push](#push)
   * [Pop](#pop)
   * [Count](#count)
   * [Iterate](#iterate)
-      * [FirstEntry](#firstentry)
-      * [TIterator](#titerator)
-          * [HasValue](#hasvalue)
-          * [Next](#next)
-          * [Value](#value)
+    * [FirstEntry](#firstentry)
+    * [TIterator](#titerator)
+      * [HasValue](#hasvalue)
+      * [Next](#next)
+      * [Value](#value)
 
 ### About
 
@@ -27,19 +27,19 @@ type
 
 
 
-### TOptionalValue
+### TOptionalError
 
-If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptionalValue](https://github.com/isemenkov/pascalutils/blob/master/source/utils.optional.pas) wrapper, otherwise T. 
+If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptional](https://github.com/isemenkov/pascalutils/wiki/TOptional) wrapper, otherwise T. 
 
 ```pascal
 uses
   utils.optional;
 
 type
-  TOptionalValue = {$IFDEF FPC}specialize{$ENDIF} TOptional<T>;
+  TOptionalError = {$IFDEF FPC}specialize{$ENDIF} TOptional<T>;
 ```
 
-For non-existent values, returns a empty TOptionalValue if defined or an EErrorNotExists is thrown.
+For non-existent values, returns a empty TOptionalError if defined or an EErrorNotExists is thrown.
 
 ```pascal
 type
@@ -120,7 +120,7 @@ Return top error and remove it from stack.
 function Pop : {$IFNDEF USE_OPTIONAL}T{$ELSE}TOptionalError{$ENDIF};
 ```
 
-If errors stack not contains values then returns empty [TOptionalValue](#toptionalvalue) or raise EErrorNotExists.
+If errors stack not contains values then returns empty [TOptionalError](#toptionalerror) or raise EErrorNotExists.
 
 ###### Example
 
@@ -319,10 +319,10 @@ end;
 To get value use Value property.
 
 ```pascal
-property Value : {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalValue{$ENDIF};
+property Value : {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalError{$ENDIF};
 ```
 
-If iterator not have correct value returns empty [TOptionalValue](#toptionalvalue) or raise EErrorNotExists.
+If iterator not have correct value returns empty [TOptionalError](#toptionalerror) or raise EErrorNotExists.
 
 ###### Example
 
