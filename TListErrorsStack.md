@@ -1,12 +1,17 @@
 ### Table of contents
 
   * [About](#about)
-  * [TOptionalValue](#toptionalvalue)
+  * [TOptionalError](#toptionalerror)
   * [Create](#create)
   * [Push](#push)
   * [Pop](#pop)
   * [Count](#count)
   * [Iterate](#iterate)
+      * [FirstEntry](#firstentry)
+      * [TIterator](#titerator)
+          * [HasValue](#hasvalue)
+          * [Next](#next)
+          * [Value](#value)
 
 ### About
 
@@ -31,10 +36,10 @@ uses
   utils.optional;
 
 type
-  TOptionalValue = {$IFDEF FPC}specialize{$ENDIF} TOptional<T>;
+  TOptionalError = {$IFDEF FPC}specialize{$ENDIF} TOptional<T>;
 ```
 
-For non-existent values, returns a empty TOptionalValue if defined or an EErrorNotExists is thrown.
+For non-existent values, returns a empty TOptionalError if defined or an EErrorNotExists is thrown.
 
 ```pascal
 type
@@ -115,7 +120,7 @@ Return top error and remove it from stack.
 function Pop : {$IFNDEF USE_OPTIONAL}T{$ELSE}TOptionalError{$ENDIF};
 ```
 
-If errors stack not contains values then returns empty [TOptionalValue](#toptionalvalue) or raise EErrorNotExists.
+If errors stack not contains values then returns empty [TOptionalError](#toptionalerror) or raise EErrorNotExists.
 
 ###### Example
 
@@ -171,7 +176,20 @@ end;
 
 ### Iterate
 
-It is possible to iterate for TListErrorsStack values using `in` operator. Each value would present as T.
+It is possible to iterate for TListErrorsStack values using `in` operator. Each value would present as [TListErrorsStack.TIterator](#titerator) object.
+
+```pascal
+uses
+  utils.errorsstack;
+  
+type
+  generic TListErrorsStack<T> = class
+  type
+    TIterator = class({$IFDEF FPC}specialize{$ENDIF} TForwardIterator<T, TIterator>)
+  end;
+```
+
+[TForwardIterator](https://github.com/isemenkov/pascalutils/blob/master/source/utils.enumerate.pas) is a abstract class which provide interface for iterable object that can moves to forward side.
 
 ###### Example
 
@@ -194,4 +212,141 @@ begin
   FreeAndNil(errors);
 end;
 ```
+
+#### FirstEntry
+
+Retrive the iterator for first entry in an array errors stack.
+
+```pascal
+function FirstEntry : TIterator;
+```
+
+###### Example
+
+```pascal
+uses
+  utils.errorsstack;
+  
+type
+  TErrors = {$IFDEF FPC}specialize{$ENDIF} TListErrorsStack<Integer>;
+
+var
+  errors : TErrors;
+  iterator : TErrors.TIterator;
+  
+begin
+  errors := TErrors.Create;
+  iterator := errors.FirstEntry;
+
+  FreeAndNil(errors);
+end;
+```
+
+
+
+### TIterator
+
+#### HasValue
+
+Return true if iterator has correct value.
+
+```pascal
+function HasValue : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  utils.errorsstack;
+  
+type
+  TErrors = {$IFDEF FPC}specialize{$ENDIF} TListErrorsStack<Integer>;
+
+var
+  errors : TErrors;
+  iterator : TErrors.TIterator;
+  
+begin
+  errors := TErrors.Create;
+  iterator := errors.FirstEntry;
+  while iterator.HasValue do
+  begin
+  
+    iterator := iterator.Next;
+  end;
+
+  FreeAndNil(errors);
+end;
+```
+
+#### Next
+
+Retrieve the iterator for next entry in an list errors stack.
+
+```pascal
+function Next : TIterator;
+```
+
+###### Example
+
+```pascal
+uses
+  utils.errorsstack;
+  
+type
+  TErrors = {$IFDEF FPC}specialize{$ENDIF} TListErrorsStack<Integer>;
+
+var
+  errors : TErrors;
+  iterator : TErrors.TIterator;
+  
+begin
+  errors := TErrors.Create;
+  iterator := errors.FirstEntry;
+  while iterator.HasValue do
+  begin
+  
+    iterator := iterator.Next;
+  end;
+
+  FreeAndNil(errors);
+end;
+```
+
+#### Value
+
+To get value use Value property.
+
+```pascal
+property Value : {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalError{$ENDIF};
+```
+
+If iterator not have correct value returns empty [TOptionalError](#toptionalerror) or raise EErrorNotExists.
+
+###### Example
+
+````pascal
+uses
+  utils.errorsstack;
+  
+type
+  TErrors = {$IFDEF FPC}specialize{$ENDIF} TListErrorsStack<Integer>;
+
+var
+  errors : TErrors;
+  iterator : TErrors.TIterator;
+  
+begin
+  errors := TErrors.Create;
+  iterator := errors.FirstEntry;
+  while iterator.HasValue do
+  begin
+  	writeln(iterator.Value);
+    iterator := iterator.Next;
+  end;
+
+  FreeAndNil(errors);
+end;
+````
 
