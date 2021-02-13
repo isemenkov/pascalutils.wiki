@@ -4,11 +4,12 @@
   * [TOptionalValue](#toptionalvalue)
   * [Create](#create)
   * [Iterate](#iterate)
-      * [TIterator](#titerator)
-          * [HasValue](#hasvalue)
-          * [Next](#next)
-          * [Value](#value)
-          * [Index](#index)
+      * [FirstEntry](#firstentry)
+    * [TIterator](#titerator)
+      * [HasValue](#hasvalue)
+      * [Next](#next)
+      * [Value](#value)
+      * [Index](#index)
 
 ### About
 
@@ -112,6 +113,45 @@ begin
   enumerator := TIntegerListEnumerator.Create(list.FirstEntry, 0);
   for iterator in enumerator do
     ;
+  
+  FreeAndNil(enumerator);
+  FreeAndNil(list);
+end;
+```
+
+#### FirstEntry
+
+Retrive the first entry.
+
+```pascal
+function FirstEntry : TIterator;
+```
+
+###### Example
+
+```pascal
+uses
+  container.list, utils.functor, utils.enumerate;
+  
+type
+  TIntegerList = {$IFDEF FPC}specialize{$ENDIF} TList<Integer, TCompareFunctorInteger>;
+  TIntegerListEnumerator = {$IFDEF FPC}specialize{$ENDIF} TEnumerator<Integer, TIntegerList.TIterator>;
+  
+var
+  list : TIntegerList;
+  enumerator : TIntegerListEnumerator;
+  iterator : TIntegerListEnumerator.TIterator;
+  
+begin
+  list := TIntegerList.Create;
+  enumerator := TIntegerListEnumerator.Create(list.FirstEntry, 0);
+  
+  iterator := enumerator.FirstEntry;
+  while iterator.HasValue do
+  begin
+  
+  	iterator := iterator.Next;
+  end;
   
   FreeAndNil(enumerator);
   FreeAndNil(list);
