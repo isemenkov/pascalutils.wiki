@@ -4,10 +4,11 @@
   * [TOptionalValue](#toptionalvalue)
   * [Create](#create)
   * [Iterate](#iterate)
-      * [TIterator](#titerator)
-          * [HasValue](#hasvalue)
-          * [Next](#next)
-          * [Value](#value)
+      * [FirstEntry](#firstentry)
+    * [TIterator](#titerator)
+      * [HasValue](#hasvalue)
+      * [Next](#next)
+      * [Value](#value)
 
 ### About
 
@@ -138,6 +139,59 @@ begin
   enumerator := TGreaterZeroFilterEnumerator.Create(list.FirstEntry, filterFunctor);
   for iterator in enumerator do
     ;
+  
+  FreeAndNil(enumerator);
+  FreeAndNil(filterFunctor);
+  FreeAndNil(list);
+end;
+```
+
+#### FirstEntry
+
+Retrive the first entry.
+
+```pascal
+function FirstEntry : TIterator;
+```
+
+###### Example
+
+```pascal
+uses
+  container.list, utils.functor, utils.enumerate;
+  
+type
+  TIntegerList = {$IFDEF FPC}specialize{$ENDIF} TList<Integer, TCompareFunctorInteger>;
+  
+  TGreaterZeroFunctor = class({$IFDEF FPC}specialize{$ENDIF} TUnaryFunctor<Integer, Boolean>)
+  public
+    function Call(AValue : Integer) : Boolean; override;
+    begin
+      Result := AValue > 0;
+    end;
+  end;
+  
+  TGreaterZeroFilterEnumerator = {$IFDEF FPC}specialize{$ENDIF} TFilterEnumerator<Integer,
+    TIntegerList.TIterator, TGreaterZeroFunctor>;
+  
+var
+  list : TIntegerList;
+  enumerator : TGreaterZeroFilterEnumerator;
+  filterFunctor : TGreaterZeroFunctor;
+  iterator : TGreaterZeroFilterEnumerator.TIterator;
+  
+begin
+  list := TIntegerList.Create;
+  filterFunctor := TGreateZeroFunctor.Create;
+  enumerator := TGreaterZeroFilterEnumerator.Create(list.FirstEntry, filterFunctor);
+  
+  iterator := enumerator.FirstEntry;
+  while iterator.HasValue do
+  begin
+  
+  	iterator := iterator.Next;
+  end;
+  
   
   FreeAndNil(enumerator);
   FreeAndNil(filterFunctor);
