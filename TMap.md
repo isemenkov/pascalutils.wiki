@@ -4,6 +4,7 @@
   * [TOptionalValue](#toptionalvalue)
   * [Create](#create)
   * [Iterate](#iterate)
+      * [FirstEntry](#firstentry)
     * [TIterator](#titerator)
       * [HasValue](#hasvalue)
       * [Next](#next)
@@ -138,6 +139,57 @@ begin
   map := TPowMap.Create(list.FirstEntry, functor);
   for iterator in map do
     ;
+  
+  FreeAndNil(map);
+  FreeAndNil(functor);
+  FreeAndNil(list);
+end;
+```
+
+#### FirstEntry
+
+Retrive the first entry.
+
+```pascal
+function FirstEntry : TIterator;
+```
+
+###### Example
+
+```pascal
+uses
+  container.list, utils.functor, utils.functional;
+  
+type
+  TIntegerList = {$IFDEF FPC}specialize{$ENDIF} TList<Integer, TCompareFunctorInteger>;
+  
+  TPow2Functor = class({$IFDE FPC}specialize{$ENDIF} TUnaryFunctor<Integer, Integer>)
+  public
+    function Call(AValue : Integer) : Integer; override;
+    begin
+      Result := AValue * AValue;
+    end;
+  end;
+  
+  TPowMap = {$IFDEF FPC}specialize{$ENDIF} TMap<Integer, TIntegerList.TIterator, TPow2Functor>;
+  
+var
+  list : TIntegerList;
+  functor : TPow2Functor;
+  map : TPowMap;
+  iterator : TPowMap.TIterator;
+  
+begin
+  list := TIntegerList.Create;
+  functor := TPow2Functor.Create;
+  map := TPowMap.Create(list.FirstEntry, functor);
+  
+  iterator := map.FirstEntry;
+  while iterator.HasValue do
+  begin
+  
+    iterator := iterator.Next;
+  end;
   
   FreeAndNil(map);
   FreeAndNil(functor);
