@@ -8,6 +8,7 @@ PascalUtils is an object library for delphi and FreePascal of data structures th
   * [Installation](#installation)
   * [Usage](#usage)
   * [Data structures](#data-structures)
+    * [TAny](https://github.com/isemenkov/pascalutils/wiki/TAny)
     * [TOptional](https://github.com/isemenkov/pascalutils/wiki/TOptional)
     * [TResult](https://github.com/isemenkov/pascalutils/wiki/TResult)
     * [TVoidResult](https://github.com/isemenkov/pascalutils/wiki/TVoidResult)
