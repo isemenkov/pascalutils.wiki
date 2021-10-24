@@ -1,6 +1,9 @@
 ### Table of contents
 
 - [About](#about)
+- [PAnsiStringWrapper](#pansistringwrapper)
+  - [Value](#value)
+  - [Length](#length)
 - [Create](#create)
 - [ToString](#tostring)
 - [ToPAnsiChar](#topansichar)
@@ -9,7 +12,7 @@
 
 ### About
 
-API.CString is a wrapper around C language API cstring `char *` value.  
+[API.CString](https://github.com/isemenkov/pascalutils/blob/master/source/utils.api.cstring.pas) is a wrapper around C language API cstring `char *` value.  
 
 ```pascal
 uses
@@ -20,6 +23,39 @@ type
   type
     CString = class
   end;
+```
+
+
+
+### PAnsiStringWrapper
+
+[PAnsiStringWrapper](https://github.com/isemenkov/pascalutils/blob/master/source/utils.api.cstring.pas) class is a thin wrapper around PAnsiChar which delete allocated memory on destructor.
+
+```pascal
+uses
+  utils.api.cstring;
+  
+type
+  API = class
+  type
+    PAnsiStringWrapper = class
+  end;  
+```
+
+#### Value
+
+Return stored in wrapper PAnsiChar value.
+
+```pascal
+property Value : PAnsiChar;
+```
+
+#### Length
+
+Return stored in wrapper string length.
+
+```pascal
+property Length : Cardinal;
 ```
 
 
@@ -155,7 +191,7 @@ end;
 Allocate memory for new string and convert stored value to correct `PAnsiChar` value.
 
 ```pascal
-function ToUniquePAnsiChar : PAnsiChar;
+function ToUniquePAnsiChar : PAnsiStringWrapper;
 ```
 
 ###### Example
@@ -169,7 +205,7 @@ var
   
 begin
   str := API.CString.Create('some string value');
-  writeln(str.ToUniquePAnsiString);
+  writeln(str.ToUniquePAnsiString.Value);
   
   FreeAndNil(str);
 end;
